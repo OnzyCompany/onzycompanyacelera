@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Archivo+Black&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", sans-serif;
+  
+  --color-lime: #CCFF00;
+  --color-purple: #7B2FBE;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  
+  --shadow-hard: 8px 8px 0px 0px #000000;
+  --shadow-hard-hover: 4px 4px 0px 0px #000000;
+  --shadow-hard-purple: 8px 8px 0px 0px #7B2FBE;
+  --shadow-hard-lime: 8px 8px 0px 0px #CCFF00;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 20s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.33%); }
+  }
+  @keyframes marquee-reverse {
+    from { transform: translateX(-33.33%); }
+    to { transform: translateX(0); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-black font-sans overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tighter;
+  }
+}
+
+@layer utilities {
+  .neo-border {
+    @apply border-4 border-black;
+  }
+  
+  .neo-shadow {
+    box-shadow: var(--shadow-hard);
+  }
+  
+  .neo-shadow-hover:hover {
+    box-shadow: var(--shadow-hard-hover);
+    transform: translate(4px, 4px);
+  }
+  
+  .neo-shadow-purple {
+    box-shadow: var(--shadow-hard-purple);
+  }
+  
+  .neo-shadow-lime {
+    box-shadow: var(--shadow-hard-lime);
+  }
+  
+  .grid-dots {
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .grid-stripes {
+    background: repeating-linear-gradient(
+      45deg,
+      #000,
+      #000 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+}
+
+/* GSAP Reveal Animations */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-card {
+  opacity: 0;
+  transform: scale(0.9) translateY(30px);
+}
